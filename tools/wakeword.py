@@ -3,6 +3,7 @@ import numpy as np
 import openwakeword
 from openwakeword.model import Model
 
+
 def wait_for_wake_word(threshold=0.5):
     """
     Blocks execution and listens continuously using openWakeWord 

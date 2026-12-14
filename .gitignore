@@ -1,8 +1,12 @@
 # Environment Variables & Secrets
 .env
+.env.*
 
-# Personal Knowledge Base & Vector Database (Privacy!)
+# Personal Knowledge Base, Vector DB & SQLite Manifests (Privacy!)
 chroma_db/
+*.db
+*.sqlite
+*.sqlite3
 workspace/knowledge_base/*
 !workspace/knowledge_base/.gitkeep
 
@@ -10,6 +14,8 @@ workspace/knowledge_base/*
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+.pytest_cache/
 
 # Virtual Environments
 venv/
@@ -20,6 +26,9 @@ env/
 *.wav
 *.mp3
 # *.onnx
+
+# Logs
+*.log
 
 # IDE & OS Files
 .vscode/

@@ -3,11 +3,21 @@ google-genai
 python-dotenv
 requests
 
-# Hands & Knowledge Base (RAG)
+# Hands & Knowledge Base (RAG & Document Parsing)
 ddgs
+trafilatura
 chromadb
 sentence-transformers
+langchain-chroma
+langchain-core
+langchain-huggingface
+langchain-text-splitters
 pypdf
+python-docx
+openpyxl
+
+# Sandbox Execution
+docker
 
 # Mouth (TTS)
 elevenlabs
@@ -18,6 +28,7 @@ pygame
 openwakeword
 onnxruntime
 faster-whisper
+av>=11,<19
 SpeechRecognition
 pyaudio
 numpy
