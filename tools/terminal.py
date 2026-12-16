@@ -30,11 +30,11 @@ def run_python_script(script_name: str) -> str:
         
         # Create and start the container with resource limits
         container = client.containers.run(
-            image="python:3.11-slim",  # A tiny, fast, official Python environment
+            image="jarvis-quant:latest",  # A tiny, fast, official Python environment
             command=f"python /app/{script_name}", # The command to run
             volumes={WORKSPACE_DIR: {'bind': '/app', 'mode': 'rw'}}, # Mount our local workspace into the container's /app folder
             working_dir="/app",
-            mem_limit="256m", 
+            mem_limit="512m", # Limit memory usage to 512MB
             detach=True # Run container in the background
         )
         
