@@ -3,6 +3,7 @@ from .search import search_web, fetch_webpage_content
 from .files import list_directory, read_file, write_file, delete_file, delete_directory
 from .terminal import run_python_script
 from .knowledge import build_knowledge_base, search_knowledge_base
+from .finance_data import analyze_ticker_exit
 
 # Export all active tools to main.py
 ALL_TOOLS = [
@@ -17,5 +18,6 @@ ALL_TOOLS = [
     delete_directory,
     run_python_script,
     build_knowledge_base,
-    search_knowledge_base
+    search_knowledge_base,
+    analyze_ticker_exit
 ]
