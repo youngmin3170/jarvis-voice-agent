@@ -4,6 +4,7 @@ from .files import list_directory, read_file, write_file, delete_file, delete_di
 from .terminal import run_python_script
 from .knowledge import build_knowledge_base, search_knowledge_base
 from .finance_data import analyze_ticker_exit
+from .sector_scanner import scan_industry_etfs, analyze_industry_sentiment
 
 # Export all active tools to main.py
 ALL_TOOLS = [
@@ -19,5 +20,7 @@ ALL_TOOLS = [
     run_python_script,
     build_knowledge_base,
     search_knowledge_base,
-    analyze_ticker_exit
+    analyze_ticker_exit,
+    scan_industry_etfs,
+    analyze_industry_sentiment,
 ]
