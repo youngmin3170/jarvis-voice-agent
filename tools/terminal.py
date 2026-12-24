@@ -1,9 +1,11 @@
 import os
 import docker
 from .files import _get_safe_path 
+from pathlib import Path
 
-# Ensure the local workspace exists 
-WORKSPACE_DIR = os.path.abspath(os.path.join(os.getcwd(), "workspace"))
+# Ensure the local workspace exists
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WORKSPACE_DIR = str(PROJECT_ROOT / "workspace")
 os.makedirs(WORKSPACE_DIR, exist_ok=True)
 
 EXECUTION_TIMEOUT_SECONDS = 30 # Set a global timeout for script execution

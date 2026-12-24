@@ -32,9 +32,10 @@ INDEX_CONFIG = json.dumps(
     sort_keys=True,
 )
 
-WORKSPACE_DIR = Path.cwd() / "workspace"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WORKSPACE_DIR = PROJECT_ROOT / "workspace"
 KNOWLEDGE_DIR = WORKSPACE_DIR / "knowledge_base"
-DB_DIR = Path.cwd() / "chroma_db"
+DB_DIR = PROJECT_ROOT / "chroma_db"
 
 SUPPORTED_EXTENSIONS = {".txt", ".pdf", ".docx", ".xlsx"}
 

@@ -1,8 +1,10 @@
 import os
 import shutil
+from pathlib import Path
 
 # Define a safe sandbox directory for J.A.R.V.I.S.
-WORKSPACE_DIR = os.path.abspath(os.path.join(os.getcwd(), "workspace"))
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WORKSPACE_DIR = str(PROJECT_ROOT / "workspace")
 os.makedirs(WORKSPACE_DIR, exist_ok=True)
 
 def _get_safe_path(filepath: str) -> str:
