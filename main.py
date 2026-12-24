@@ -2,7 +2,6 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-import openwakeword
 from tools import ALL_TOOLS
 
 from tools.voice import speak

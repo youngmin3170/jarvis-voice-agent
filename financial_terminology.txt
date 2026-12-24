@@ -1,0 +1,30 @@
+ATR (Average True Range): Measures a stock's average daily price swing (including overnight gaps from the prior close) over a set window (e.g., 22 trading days). Think of it as the stock's "normal daily breathing room." Higher ATR means higher volatility.
+
+RSI (Relative Strength Index, 14-day): A momentum oscillator ranging from 0 to 100 comparing recent average gains vs. average losses.
+
+>= 75: Elevated overbought zone (price has risen sharply; short-term exhaustion risk is higher, though not a guaranteed reversal).
+
+<= 35: Oversold zone (momentum heavily compressed).
+
+Edge cases handled: all-up days = 100.0, all-down days = 0.0, flat = 50.0.
+
+SMA-50 (50-Day Simple Moving Average): The average closing price over the past 50 trading days. Being far above it (e.g., +30%) means price is stretched relative to its recent trend.
+
+Volume Ratio: Today's trading volume divided by the prior 20-day average volume (excluding today so a spike does not dilute its own baseline). High volume on a down day (>= 1.8x) flags elevated selling activity.
+
+Chandelier Exit (22-period, 3× ATR): A volatility-adjusted trailing stop named after hanging from the "ceiling" of recent price action:
+Chandelier Exit = HighestHigh(22) - (3.0 × ATR(22))
+
+Why 22? Roughly one trading month (~252 trading days ÷ 12 ≈ 21–22 days).
+
+Note: The raw rolling Chandelier Exit in finance_data.py can move downward if a previous peak drops out of the 22-day window or volatility expands.
+
+Persistent High-Watermark ATR Stop (portfolio_cache.py): Tracks the highest price reached since you started tracking the position (peak_price) and stores active_stop in SQLite. Unlike the raw rolling Chandelier Exit, both peak_price and active_stop only ratchet upward—preventing your stop from sliding backward during a slow bleed.
+
+1x Industry-Specific ETFs: Unleveraged exchange-traded funds tracking a single narrow industry (e.g., SMH Semiconductors, CIBR Cybersecurity, XBI Biotech). Avoids 2x/3x leveraged decay and broad-sector noise so FinBERT news sentiment aligns tightly with the ticker.
+
+FinBERT Observed Sentiment (ProsusAI/finbert): A local financial NLP model that outputs probabilities for positive, neutral, and negative.
+
+net_score = P(positive) - P(negative) (ranges from -1.0 to +1.0).
+
+Long articles are extracted via trafilatura and chunked so clickbait headlines don't dominate the score. Individual pos/neu/neg probabilities and min/max spread are reported to expose disagreement across sources.

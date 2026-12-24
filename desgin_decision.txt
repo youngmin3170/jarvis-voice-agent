@@ -1,0 +1,21 @@
+Local-First & Quota-Conscious: Wake-word (openWakeWord), STT (faster-whisper CPU int8), RAG embeddings (sentence-transformers/all-MiniLM-L6-v2), and news sentiment (ProsusAI/finbert) all run locally on CPU to protect privacy and preserve Gemini free-tier API quota.
+
+No Pre-Classification Router: Early prototypes used a two-call SIMPLE/COMPLEX router, which burned double API calls and caused single-word replies. Replaced with a single-pass chat loop and clean persona instructions in prompt.md.
+
+LLM Tools vs. System Loops: Audio controllers (wait_for_wake_word, transcribe_speech, speak) are kept out of ALL_TOOLS so Gemini only sees invokable function tools.
+
+Graceful Degradation: Paid/external APIs always have free fallbacks (ElevenLabs → edge-tts, Open-Meteo → wttr.in, trafilatura full article → search snippet fallback).
+
+Security & Isolation:
+
+tools/files.py enforces os.path.realpath() + os.path.commonpath() to block path traversal and symlink escapes.
+
+tools/terminal.py executes generated scripts in disposable Docker containers (mem_limit="512m", 30s timeout) with only workspace/ mounted at /app.
+
+Sensitive state (data/finance.db, chroma_db/, .env, workspace/knowledge_base/*) lives outside the Docker mount and is excluded via .gitignore.
+
+Quantitative Evidence Over Speculation: Financial tools return objective, neutral metrics (no auto-labeled BULLISH/BEARISH or HEALTHY UPTREND assumptions) so reasoning stays grounded in numbers.
+
+Database Anchoring & Concurrency: tools/portfolio_cache.py anchors data/finance.db to the project root via Path(__file__).resolve().parent.parent, performs yfinance network calls outside SQLite write transactions, and separates position modification, market-data, and brokerage sync timestamps.
+
+Windows Temp Audio Cleanup: utils/audio.py writes ephemeral .mp3/.wav files to the OS %TEMP% directory with UUID names and calls pygame.mixer.music.unload() before deletion to avoid Windows file-lock errors.
