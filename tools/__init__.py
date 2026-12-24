@@ -5,7 +5,7 @@ from .terminal import run_python_script
 from .knowledge import build_knowledge_base, search_knowledge_base
 from .finance_data import analyze_ticker_exit
 from .sector_scanner import scan_industry_etfs, analyze_industry_sentiment
-
+from .portfolio_cache import upsert_position, get_cached_portfolio, update_portfolio_watermarks, sync_brokerage_holdings
 # Export all active tools to main.py
 ALL_TOOLS = [
     get_current_weather,
@@ -23,4 +23,8 @@ ALL_TOOLS = [
     analyze_ticker_exit,
     scan_industry_etfs,
     analyze_industry_sentiment,
+    upsert_position,
+    get_cached_portfolio,
+    update_portfolio_watermarks,
+    sync_brokerage_holdings
 ]
